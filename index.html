@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fábio Mendes — Desenvolvedor Full Stack</title>
+  <meta name="description" content="Portfólio de Fábio Mendes da Costa, Desenvolvedor Full Stack com especialização pela PUC-Rio. React, Node.js, Python, PostgreSQL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..50,500;9..40,600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080c18;
+      --bg2: #0d1325;
+      --bg3: #111827;
+      --border: #1a2540;
+      --border2: #243050;
+      --text: #e2e8f8;
+      --text2: #8aa3c8;
+      --text3: #4a6080;
+      --accent: #3b82f6;
+      --accent2: #1d4ed8;
+      --green: #4ade80;
+      --mono: 'Space Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(8,12,24,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+    }
+
+    .header-inner {
+      max-width: 900px; margin: 0 auto;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .logo {
+      font-family: var(--mono);
+      font-size: 14px; color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav { display: flex; gap: 4px; }
+
+    nav a {
+      font-size: 13px; color: var(--text3);
+      text-decoration: none; padding: 6px 12px;
+      border-radius: 6px;
+      transition: color .15s, background .15s;
+    }
+
+    nav a:hover { color: var(--text); background: var(--bg2); }
+
+    /* ── HERO ── */
+    .hero {
+      max-width: 900px; margin: 0 auto;
+      padding: 5rem 2rem 3rem;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(59,130,246,.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(74,222,128,.08);
+      border: 1px solid rgba(74,222,128,.2);
+      color: var(--green);
+      font-size: 12px; font-family: var(--mono);
+      padding: 4px 12px; border-radius: 20px;
+      margin-bottom: 1.5rem;
+    }
+
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%; background: var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 600; line-height: 1.15;
+      letter-spacing: -1px;
+      color: #f0f4ff;
+      margin-bottom: .5rem;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero .subtitle {
+      font-size: 1.1rem; color: var(--text2);
+      margin-bottom: 2rem; max-width: 520px;
+    }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 3rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px; border-radius: 8px;
+      font-size: 14px; font-weight: 500;
+      text-decoration: none; cursor: pointer;
+      transition: all .15s;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: #fff;
+    }
+    .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border2);
+      color: var(--text2);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .stack-row {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+
+    .tag {
+      font-family: var(--mono); font-size: 11px;
+      background: var(--bg2); border: 1px solid var(--border);
+      color: var(--text2); padding: 4px 10px; border-radius: 20px;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 4rem 2rem; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+
+    .section-label {
+      font-family: var(--mono); font-size: 11px;
+      color: var(--accent); text-transform: uppercase;
+      letter-spacing: 2px; margin-bottom: .5rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem; font-weight: 600;
+      color: #f0f4ff; margin-bottom: 2rem;
+    }
+
+    /* ── CHAT ── */
+    #chat { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .chat-container {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+      background: var(--bg2);
+    }
+
+    .chat-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--accent2); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-size: 12px; font-weight: 700;
+    }
+
+    .chat-header-info h3 { font-size: 14px; font-weight: 500; }
+    .chat-header-info p { font-size: 12px; color: var(--text3); }
+
+    .online-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green); margin-left: auto;
+      box-shadow: 0 0 6px rgba(74,222,128,.5);
+    }
+
+    .chat-messages {
+      height: 380px; overflow-y: auto; padding: 1.25rem;
+      display: flex; flex-direction: column; gap: 14px;
+      scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+    }
+
+    .msg { display: flex; gap: 10px; align-items: flex-start; }
+    .msg.user { flex-direction: row-reverse; }
+
+    .msg-av {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-size: 10px; font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .msg.ai .msg-av { background: var(--accent2); color: #fff; }
+    .msg.user .msg-av { background: var(--bg2); border: 1px solid var(--border2); color: var(--accent); }
+
+    .msg-bubble {
+      max-width: 78%; padding: 10px 14px;
+      border-radius: 14px; font-size: 14px; line-height: 1.55;
+    }
+
+    .msg.ai .msg-bubble {
+      background: var(--bg2); border: 1px solid var(--border);
+      color: var(--text2); border-radius: 4px 14px 14px 14px;
+    }
+
+    .msg.user .msg-bubble {
+      background: rgba(29,78,216,.35); border: 1px solid rgba(59,130,246,.3);
+      color: #c8d8f8; border-radius: 14px 4px 14px 14px;
+    }
+
+    .typing-dots { display: flex; gap: 4px; padding: 2px 0; }
+    .typing-dots span {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); opacity: .3;
+      animation: blink 1.2s infinite;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: .2s; }
+    .typing-dots span:nth-child(3) { animation-delay: .4s; }
+
+    @keyframes blink {
+      0%,80%,100% { opacity: .2; }
+      40% { opacity: 1; }
+    }
+
+    .quick-prompts {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 10px 1.25rem; border-top: 1px solid var(--border);
+    }
+
+    .qp-btn {
+      font-size: 12px; font-family: var(--sans);
+      padding: 5px 12px; border-radius: 20px; cursor: pointer;
+      background: var(--bg2); border: 1px solid var(--border);
+      color: var(--text3); transition: all .15s;
+    }
+
+    .qp-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .chat-input-row {
+      display: flex; gap: 8px; padding: 12px 1.25rem;
+      border-top: 1px solid var(--border); background: var(--bg2);
+    }
+
+    .chat-input {
+      flex: 1; background: var(--bg3);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 14px; font-size: 14px;
+      color: var(--text); font-family: var(--sans);
+      outline: none; transition: border-color .15s;
+    }
+
+    .chat-input:focus { border-color: var(--accent); }
+    .chat-input::placeholder { color: var(--text3); }
+
+    .chat-send {
+      background: var(--accent); border: none; border-radius: 8px;
+      padding: 10px 18px; color: #fff; font-size: 14px;
+      cursor: pointer; font-family: var(--sans); font-weight: 500;
+      transition: background .15s;
+    }
+
+    .chat-send:hover { background: #2563eb; }
+    .chat-send:disabled { background: var(--border); color: var(--text3); cursor: not-allowed; }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .skill-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem;
+      transition: border-color .15s;
+    }
+
+    .skill-card:hover { border-color: var(--border2); }
+
+    .skill-icon {
+      font-size: 22px; margin-bottom: .75rem;
+    }
+
+    .skill-card h3 {
+      font-family: var(--mono); font-size: 11px;
+      color: var(--accent); text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: .5rem;
+    }
+
+    .skill-card p {
+      font-size: 13px; color: var(--text2); line-height: 1.7;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .proj-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem;
+      display: flex; flex-direction: column;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .proj-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+    .proj-card .proj-emoji { font-size: 28px; margin-bottom: 1rem; }
+
+    .proj-card h3 {
+      font-size: 15px; font-weight: 600;
+      color: #d8e8ff; margin-bottom: .5rem;
+    }
+
+    .proj-card p {
+      font-size: 13px; color: var(--text3);
+      line-height: 1.6; flex: 1; margin-bottom: 1rem;
+    }
+
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 1rem; }
+
+    .proj-tag {
+      font-family: var(--mono); font-size: 10px;
+      background: rgba(59,130,246,.08);
+      border: 1px solid rgba(59,130,246,.2);
+      color: #7db3f5; padding: 2px 8px; border-radius: 4px;
+    }
+
+    .proj-link {
+      font-size: 12px; color: var(--accent);
+      text-decoration: none; font-family: var(--mono);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+
+    .proj-link:hover { text-decoration: underline; }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 0 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-item:last-child { border-bottom: none; }
+
+    .exp-date {
+      font-family: var(--mono); font-size: 11px;
+      color: var(--text3); padding-top: 3px;
+    }
+
+    .exp-content h3 {
+      font-size: 15px; font-weight: 600;
+      color: #d8e8ff; margin-bottom: 2px;
+    }
+
+    .exp-org { font-size: 13px; color: var(--accent); margin-bottom: .5rem; }
+
+    .exp-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg2); border-top: 1px solid var(--border); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin-bottom: 2rem;
+    }
+
+    .contact-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem;
+      display: flex; align-items: center; gap: 14px;
+      text-decoration: none; transition: border-color .15s;
+    }
+
+    .contact-card:hover { border-color: var(--accent); }
+
+    .contact-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(59,130,246,.1);
+      border: 1px solid rgba(59,130,246,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 11px; color: var(--text3);
+      font-family: var(--mono); margin-bottom: 2px;
+    }
+
+    .contact-value { font-size: 13px; color: var(--text2); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2rem;
+      font-size: 12px; color: var(--text3);
+      font-family: var(--mono);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav { display: none; }
+      .exp-item { grid-template-columns: 1fr; gap: .25rem; }
+      .exp-date { margin-bottom: .25rem; }
+      section { padding: 3rem 1.25rem; }
+      .hero { padding: 3rem 1.25rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">fabio.dev</a>
+      <nav>
+        <a href="#chat">Falar com IA</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projetos</a>
+        <a href="#exp">Experiência</a>
+        <a href="#contact">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      Aberto a oportunidades remotas
+    </div>
+    <h1>Fábio Mendes<br><span>Full Stack Dev</span></h1>
+    <p class="subtitle">
+      Especialização pela PUC-Rio · React, Node.js, Python, PostgreSQL · Projetos reais no GitHub
+    </p>
+    <div class="cta-row">
+      <a href="#chat" class="btn btn-primary">💬 Falar com meu assistente IA</a>
+      <a href="https://github.com/fabiomendes33" target="_blank" class="btn btn-outline">⌨ GitHub</a>
+      <a href="https://www.linkedin.com/in/fabiomendesdev1" target="_blank" class="btn btn-outline">in LinkedIn</a>
+    </div>
+    <div class="stack-row">
+      <span class="tag">React.js</span>
+      <span class="tag">Node.js</span>
+      <span class="tag">Python</span>
+      <span class="tag">PostgreSQL</span>
+      <span class="tag">Docker</span>
+      <span class="tag">GraphQL</span>
+      <span class="tag">JWT</span>
+      <span class="tag">REST API</span>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <section id="chat">
+    <div class="section-inner">
+      <div class="section-label">Assistente com IA</div>
+      <h2 class="section-title">Conheça o Fábio — pergunte qualquer coisa</h2>
+      <div class="chat-container">
+        <div class="chat-header">
+          <div class="chat-avatar">FM</div>
+          <div class="chat-header-info">
+            <h3>Assistente do Fábio</h3>
+            <p>Responde sobre habilidades, projetos e experiência</p>
+          </div>
+          <div class="online-dot"></div>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg ai">
+            <div class="msg-av">FM</div>
+            <div class="msg-bubble">Olá! Sou o assistente do Fábio Mendes. Pode me perguntar sobre as habilidades técnicas, projetos, experiência ou qualquer dúvida sobre o perfil dele. Estou aqui para ajudar recrutadores e empresas a conhecerem melhor o Fábio! 👋</div>
+          </div>
+        </div>
+        <div class="quick-prompts" id="quick-prompts">
+          <button class="qp-btn" onclick="quickAsk('Quais são as principais habilidades técnicas do Fábio?')">🛠 Habilidades técnicas</button>
+          <button class="qp-btn" onclick="quickAsk('Me fale sobre o projeto PizzaMaster Pro')">🍕 PizzaMaster Pro</button>
+          <button class="qp-btn" onclick="quickAsk('Por que devo contratar o Fábio?')">⭐ Por que contratar?</button>
+          <button class="qp-btn" onclick="quickAsk('O Fábio aceita trabalho remoto?')">🌐 Trabalho remoto</button>
+          <button class="qp-btn" onclick="quickAsk('Qual é a formação acadêmica do Fábio?')">🎓 Formação</button>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chat-input" type="text" placeholder="Pergunte algo sobre o Fábio..." onkeydown="if(event.key==='Enter')sendMsg()" />
+          <button class="chat-send" id="send-btn" onclick="sendMsg()">Enviar →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-inner">
+      <div class="section-label">Stack técnica</div>
+      <h2 class="section-title">Habilidades</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">🎨</div>
+          <h3>Front-End</h3>
+          <p>HTML5 · CSS3 · JavaScript · React.js · Bootstrap 5 · UI Responsiva</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">⚙️</div>
+          <h3>Back-End</h3>
+          <p>Node.js · Express · Python · Django · FastAPI · Flask</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🗄️</div>
+          <h3>Banco de Dados</h3>
+          <p>PostgreSQL · SQLite · Prisma ORM · SQLAlchemy · MongoDB</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🔌</div>
+          <h3>APIs</h3>
+          <p>REST · GraphQL · Swagger · OpenAPI · Strawberry · JWT</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🐳</div>
+          <h3>Infra & DevOps</h3>
+          <p>Docker · Git · GitHub · Linux · Redes · Locust</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🔐</div>
+          <h3>Segurança</h3>
+          <p>JWT · bcrypt · Autenticação · Segurança da Informação</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="section-inner">
+      <div class="section-label">Portfólio</div>
+      <h2 class="section-title">Projetos no GitHub</h2>
+      <div class="projects-grid">
+        <div class="proj-card">
+          <div class="proj-emoji">🍕</div>
+          <h3>PizzaMaster Pro v2.0</h3>
+          <p>Sistema comercial completo para pizzarias: dashboard com KPIs em tempo real, Kanban de pedidos, controle de estoque, financeiro e cardápio com integração WhatsApp.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Node.js</span>
+            <span class="proj-tag">Express</span>
+            <span class="proj-tag">PostgreSQL</span>
+            <span class="proj-tag">JWT</span>
+            <span class="proj-tag">React</span>
+          </div>
+          <a href="https://github.com/fabiomendes33/pizzamaster-pro" target="_blank" class="proj-link">↗ Ver no GitHub</a>
+        </div>
+        <div class="proj-card">
+          <div class="proj-emoji">🧠</div>
+          <h3>API GraphQL — FastAPI + Strawberry</h3>
+          <p>Catálogo de produtos com endpoint GraphQL completo. Queries e mutations com FastAPI, Strawberry e SQLAlchemy. Interface GraphiQL integrada.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Python</span>
+            <span class="proj-tag">FastAPI</span>
+            <span class="proj-tag">GraphQL</span>
+            <span class="proj-tag">SQLite</span>
+          </div>
+          <a href="https://github.com/fabiomendes33" target="_blank" class="proj-link">↗ Ver no GitHub</a>
+        </div>
+        <div class="proj-card">
+          <div class="proj-emoji">🚀</div>
+          <h3>API REST — Flask + Docker + Locust</h3>
+          <p>API REST documentada com Swagger/OpenAPI, containerizada com Docker e com testes de carga via Locust para validação de performance.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Flask</span>
+            <span class="proj-tag">Docker</span>
+            <span class="proj-tag">Swagger</span>
+            <span class="proj-tag">Locust</span>
+          </div>
+          <a href="https://github.com/fabiomendes33" target="_blank" class="proj-link">↗ Ver no GitHub</a>
+        </div>
+        <div class="proj-card">
+          <div class="proj-emoji">🏨</div>
+          <h3>Hotel Samurai</h3>
+          <p>Template de reservas de hotéis com interface responsiva moderna, construído com Bootstrap 5, CSS avançado e JavaScript.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Bootstrap 5</span>
+            <span class="proj-tag">CSS</span>
+            <span class="proj-tag">JavaScript</span>
+          </div>
+          <a href="https://github.com/fabiomendes33/RESERVAS-DE-HOTEIS" target="_blank" class="proj-link">↗ Ver no GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="exp">
+    <div class="section-inner">
+      <div class="section-label">Trajetória</div>
+      <h2 class="section-title">Experiência & Formação</h2>
+      <div class="exp-list">
+        <div class="exp-item">
+          <div class="exp-date">2024 – Atual</div>
+          <div class="exp-content">
+            <h3>Desenvolvedor Full Stack</h3>
+            <div class="exp-org">Projetos Próprios · Freelancer</div>
+            <p class="exp-desc">Desenvolvimento de aplicações ponta a ponta, do front-end ao back-end. Criação de interfaces responsivas, APIs REST/GraphQL e integração com bancos de dados. Uso de metodologias ágeis e boas práticas de engenharia de software.</p>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-date">2017 – Atual</div>
+          <div class="exp-content">
+            <h3>Suporte e Manutenção de Hardware</h3>
+            <div class="exp-org">Autônomo</div>
+            <p class="exp-desc">Diagnóstico e reparo em desktops e notebooks. Configuração de servidores e infraestrutura de rede local.</p>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-date">2008 – 2017</div>
+          <div class="exp-content">
+            <h3>Policial Penal</h3>
+            <div class="exp-org">SEJUSP-MG</div>
+            <p class="exp-desc">9 anos de atuação em ambiente de alta pressão com foco, ética e rigor nos protocolos. Essa trajetória formou disciplina, responsabilidade e capacidade de trabalhar sob pressão — qualidades que aplico diretamente no desenvolvimento de software.</p>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-date">Concluído</div>
+          <div class="exp-content">
+            <h3>Especialização em Desenvolvimento Full Stack</h3>
+            <div class="exp-org">PUC-Rio</div>
+            <p class="exp-desc">Pós-graduação com foco em desenvolvimento web moderno, arquitetura de sistemas e boas práticas de engenharia de software.</p>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-date">Concluído</div>
+          <div class="exp-content">
+            <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
+            <div class="exp-org">UNOPAR</div>
+            <p class="exp-desc">Formação técnica e conceitual em análise de sistemas, algoritmos, banco de dados e desenvolvimento de software.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="section-label">Contato</div>
+      <h2 class="section-title">Vamos conversar?</h2>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:fabioanalistaseg@gmail.com">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">EMAIL</div>
+            <div class="contact-value">fabioanalistaseg@gmail.com</div>
+          </div>
+        </a>
+        <a class="contact-card" href="tel:+5534999605820">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-label">TELEFONE / WHATSAPP</div>
+            <div class="contact-value">(34) 99960-5820</div>
+          </div>
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/fabiomendesdev1" target="_blank">
+          <div class="contact-icon">💼</div>
+          <div>
+            <div class="contact-label">LINKEDIN</div>
+            <div class="contact-value">fabiomendesdev1</div>
+          </div>
+        </a>
+        <a class="contact-card" href="https://github.com/fabiomendes33" target="_blank">
+          <div class="contact-icon">⌨</div>
+          <div>
+            <div class="contact-label">GITHUB</div>
+            <div class="contact-value">fabiomendes33</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Fábio Mendes da Costa · Desenvolvedor Full Stack · Ituiutaba, MG</p>
+  </footer>
+
+  <script>
+    const SYSTEM = `Você é o assistente de portfólio de Fábio Mendes da Costa, um Desenvolvedor Full Stack. Seu papel é responder perguntas de recrutadores e empresas sobre o Fábio de forma profissional, entusiasmada e honesta.
+
+PERFIL:
+- Nome: Fábio Mendes da Costa
+- Cargo: Desenvolvedor Full Stack Júnior
+- Localização: Ituiutaba, MG — aberto a trabalho 100% remoto e híbrido
+- Email: fabioanalistaseg@gmail.com | Tel: (34) 99960-5820
+- LinkedIn: linkedin.com/in/fabiomendesdev1 | GitHub: github.com/fabiomendes33
+
+FORMAÇÃO:
+- Especialização em Desenvolvimento Full Stack — PUC-Rio (Concluído)
+- Tecnólogo em Análise e Desenvolvimento de Sistemas — UNOPAR (Concluído)
+- Técnico em Contabilidade (Concluído)
+
+STACK TÉCNICA:
+- Front-End: HTML5, CSS3, JavaScript, React.js, Bootstrap 5
+- Back-End: Node.js, Express, Python, Django, FastAPI, Flask
+- Banco de Dados: PostgreSQL, SQLite, Prisma ORM, SQLAlchemy
+- Infra/DevOps: Git, GitHub, Linux, Docker, Redes
+- Segurança: JWT, bcrypt, Segurança da Informação
+- APIs: REST, GraphQL (Strawberry), Swagger/OpenAPI, Locust
+
+PROJETOS:
+1. PizzaMaster Pro v2.0 — Sistema completo para pizzarias com Node.js + Express + PostgreSQL + React. API REST com JWT e bcrypt, dashboard com KPIs em tempo real, Kanban de pedidos, controle de clientes, estoque, financeiro e cardápio com integração WhatsApp. github.com/fabiomendes33/pizzamaster-pro
+2. API GraphQL com FastAPI + Strawberry + SQLAlchemy + SQLite. Endpoint /graphql com GraphiQL.
+3. API REST com Flask + Swagger/OpenAPI + Docker + Locust para testes de carga.
+4. Hotel Samurai — Template de reservas com Bootstrap 5 e JavaScript responsivo.
+
+EXPERIÊNCIA:
+- Desenvolvedor Full Stack | Freelancer | 2024–Atual
+- Suporte e Manutenção de Hardware | Autônomo | 2017–Atual
+- Policial Penal SEJUSP-MG | 2008–2017 (9 anos: disciplina, ética, pressão)
+
+DIFERENCIAIS:
+- Formação sólida pela PUC-Rio
+- Projetos reais e funcionais no GitHub com código aberto
+- Transição de carreira estruturada — não é iniciante sem base
+- Disciplina e resiliência da carreira anterior como policial
+- Alta motivação, aprendizado contínuo
+- Disponível para oportunidade formal como Dev Full Stack Júnior
+
+Responda em português. Seja direto, profissional e positivo. Máximo 3-4 parágrafos curtos. Use emojis com moderação para tornar mais amigável. Se perguntarem algo fora do perfil, diga educadamente que não tem essa informação e redirecione para o contato direto.`;
+
+    let msgs = [];
+    let busy = false;
+
+    async function sendMsg() {
+      if (busy) return;
+      const inp = document.getElementById('chat-input');
+      const text = inp.value.trim();
+      if (!text) return;
+
+      inp.value = '';
+      addBubble('user', text);
+      msgs.push({ role: 'user', content: text });
+
+      const qp = document.getElementById('quick-prompts');
+      if (qp) qp.style.display = 'none';
+
+      busy = true;
+      document.getElementById('send-btn').disabled = true;
+
+      const tid = addTyping();
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 1000,
+            system: SYSTEM,
+            messages: msgs
+          })
+        });
+        const data = await res.json();
+        removeEl(tid);
+        const reply = data.content?.[0]?.text || 'Não foi possível obter resposta. Tente novamente.';
+        msgs.push({ role: 'assistant', content: reply });
+        addBubble('ai', reply);
+      } catch (e) {
+        removeEl(tid);
+        addBubble('ai', 'Erro de conexão. Verifique sua internet e tente novamente.');
+      }
+
+      busy = false;
+      document.getElementById('send-btn').disabled = false;
+    }
+
+    function quickAsk(text) {
+      document.getElementById('chat-input').value = text;
+      sendMsg();
+    }
+
+    function addBubble(role, text) {
+      const box = document.getElementById('chat-messages');
+      const d = document.createElement('div');
+      d.className = 'msg ' + role;
+      d.innerHTML = `
+        <div class="msg-av">${role === 'ai' ? 'FM' : 'VC'}</div>
+        <div class="msg-bubble">${text.replace(/\n/g, '<br>')}</div>
+      `;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function addTyping() {
+      const box = document.getElementById('chat-messages');
+      const id = 'typ-' + Date.now();
+      const d = document.createElement('div');
+      d.className = 'msg ai'; d.id = id;
+      d.innerHTML = `<div class="msg-av">FM</div><div class="msg-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+      return id;
+    }
+
+    function removeEl(id) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    }
+  </script>
+</body>
+</html>
